@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import type { KpiStripBlok, Locale } from "@/domain/storyblokTypes";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { CmsImage } from "@/components/shared/CmsImage";
+import {
+  IconCellPower,
+  IconChipSilicon,
+  IconRingTitanium,
+} from "@/components/icons/StudioGlyphs";
 import { Pause, Play } from "lucide-react";
 
 interface KpiStripProps {
@@ -62,19 +67,10 @@ const KEYNOTE_CHAPTERS = [
   },
 ] as const;
 
-const BENTO_ICONS = [
-  {
-    src: "/assets/modul-icon-silicon.jpg",
-    alt: "M4 Neural Silicon 3D Render",
-  },
-  {
-    src: "/assets/modul-icon-titanium.jpg",
-    alt: "Grade 5 Titanium and Sapphire 3D Render",
-  },
-  {
-    src: "/assets/modul-icon-battery.jpg",
-    alt: "Dual-Cell Power Module 3D Render",
-  },
+const BENTO_GLYPHS = [
+  IconChipSilicon,
+  IconRingTitanium,
+  IconCellPower,
 ] as const;
 
 export function KpiStrip({ blok, locale }: KpiStripProps) {
@@ -235,11 +231,11 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
           </div>
         </ScrollReveal>
 
-        {/* Container-Responsive Pro Bento Matrix with Bespoke Nano Banana 3D Hardware Icons */}
+        {/* Container-Responsive Pro Bento Matrix with Crisp Precision Vector Emblems */}
         <div className="grid grid-cols-1 @xl:grid-cols-2 @5xl:grid-cols-12 gap-4 @lg:gap-5">
           {blok.metrics.map((metric, index) => {
             const isHeroTile = index === 0;
-            const iconAsset = BENTO_ICONS[index % BENTO_ICONS.length]!;
+            const GlyphIcon = BENTO_GLYPHS[index % BENTO_GLYPHS.length]!;
             const spanClass = isHeroTile
               ? "@xl:col-span-2 @5xl:col-span-6"
               : "@xl:col-span-1 @5xl:col-span-3";
@@ -258,19 +254,15 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    {/* Bespoke 3D Studio Hardware Render Icon */}
+                    {/* Sharp Architectural Monochrome Hardware Emblem */}
                     <div
-                      className={`w-14 h-14 rounded-2xl overflow-hidden shrink-0 ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                         isHeroTile
-                          ? "border border-white/10 bg-[#09090B]"
-                          : "border border-black/[0.06] bg-[#F5F5F7] shadow-2xs"
+                          ? "border border-white/12 bg-white/[0.06] text-white"
+                          : "border border-black/[0.08] bg-white text-[#1D1D1F] shadow-2xs"
                       }`}
                     >
-                      <CmsImage
-                        src={iconAsset.src}
-                        alt={iconAsset.alt}
-                        className="w-full h-full object-cover"
-                      />
+                      <GlyphIcon className="w-5 h-5" />
                     </div>
                     <span
                       className={`font-mono-tech text-[10px] uppercase tracking-wider shrink-0 pt-1 ${

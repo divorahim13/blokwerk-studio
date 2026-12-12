@@ -27,6 +27,14 @@ import {
 import { BlokRenderer } from "@/components/bloks/BlokRenderer";
 import { CmsImage } from "@/components/shared/CmsImage";
 import {
+  IconActionCapsule,
+  IconBentoMatrix,
+  IconFinishDial,
+  IconHeroStage,
+  IconLineupGrid,
+  IconSpecsAccordion,
+} from "@/components/icons/StudioGlyphs";
+import {
   ArrowDown,
   ArrowUp,
   Check,
@@ -63,37 +71,37 @@ type InspectorTab = "content" | "media" | "seo";
 
 const BLOK_META: Record<
   SbComponentKey,
-  { labelDe: string; labelEn: string; iconSrc: string }
+  { labelDe: string; labelEn: string; icon: typeof IconHeroStage }
 > = {
   hero_editorial: {
     labelDe: "Flagship Hero Stage",
     labelEn: "Flagship Hero Stage",
-    iconSrc: "/assets/blok-icon-hero.jpg",
+    icon: IconHeroStage,
   },
   kpi_strip: {
     labelDe: "Keynote & Bento Matrix",
     labelEn: "Keynote & Bento Matrix",
-    iconSrc: "/assets/blok-icon-bento.jpg",
+    icon: IconBentoMatrix,
   },
   before_after_showcase: {
     labelDe: "Finish-Konfigurator",
     labelEn: "Finish Configurator",
-    iconSrc: "/assets/blok-icon-config.jpg",
+    icon: IconFinishDial,
   },
   editorial_grid: {
     labelDe: "Produkt-Lineup Grid",
     labelEn: "Product Lineup Grid",
-    iconSrc: "/assets/blok-icon-grid.jpg",
+    icon: IconLineupGrid,
   },
   faq_accordion: {
     labelDe: "Technische FAQ",
     labelEn: "Technical FAQ",
-    iconSrc: "/assets/blok-icon-faq.jpg",
+    icon: IconSpecsAccordion,
   },
   cta_banner: {
     labelDe: "Pre-Order Stage",
     labelEn: "Pre-Order Banner",
-    iconSrc: "/assets/blok-icon-cta.jpg",
+    icon: IconActionCapsule,
   },
 };
 
@@ -1078,6 +1086,7 @@ export function VisualEditorWorkspace({
               <div className="grid grid-cols-1 gap-1.5">
                 {schemas.map((sc) => {
                   const meta = BLOK_META[sc.name];
+                  const Glyph = meta.icon;
                   return (
                     <button
                       key={sc.name}
@@ -1087,12 +1096,8 @@ export function VisualEditorWorkspace({
                       className="bw-btn flex items-center justify-between rounded-xl border border-black/[0.06] bg-white hover:border-[#0071E3] px-2.5 py-2 text-left cursor-pointer"
                     >
                       <span className="flex items-center gap-2 text-[11.5px] font-medium text-[#1D1D1F]">
-                        <span className="w-6 h-6 rounded-lg overflow-hidden border border-black/[0.08] bg-[#F3F4F6] shrink-0">
-                          <CmsImage
-                            src={meta.iconSrc}
-                            alt={sc.displayName}
-                            className="w-full h-full object-cover"
-                          />
+                        <span className="w-6 h-6 rounded-lg border border-black/[0.08] bg-[#F4F5F7] text-[#1D1D1F] flex items-center justify-center shrink-0">
+                          <Glyph className="w-3.5 h-3.5" />
                         </span>
                         <span>{sc.displayName}</span>
                       </span>
@@ -1111,6 +1116,7 @@ export function VisualEditorWorkspace({
               const selected = activeBlok?._uid === blok._uid;
               const isDropTarget = dragOverUid === blok._uid && draggedUid !== blok._uid;
               const meta = BLOK_META[blok.component];
+              const Glyph = meta.icon;
 
               return (
                 <div
@@ -1147,12 +1153,14 @@ export function VisualEditorWorkspace({
                 >
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     <GripVertical className="w-3.5 h-3.5 text-[#86868B] shrink-0 cursor-grab active:cursor-grabbing" />
-                    <span className="w-8 h-8 rounded-xl overflow-hidden border border-black/[0.08] bg-[#F3F4F6] shrink-0 shadow-2xs">
-                      <CmsImage
-                        src={meta.iconSrc}
-                        alt={meta.labelEn}
-                        className="w-full h-full object-cover"
-                      />
+                    <span
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                        selected
+                          ? "bg-[#0071E3] text-white shadow-2xs"
+                          : "bg-white text-[#1D1D1F] border border-black/[0.08]"
+                      }`}
+                    >
+                      <Glyph className="w-4 h-4" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[12px] font-semibold text-[#1D1D1F] truncate">
@@ -1648,13 +1656,14 @@ export function VisualEditorWorkspace({
             <div className="space-y-3">
               <div className="flex items-center justify-between border-b border-black/[0.06] pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg overflow-hidden border border-black/[0.08] bg-[#F3F4F6] shrink-0">
-                    <CmsImage
-                      src={BLOK_META[activeBlok.component].iconSrc}
-                      alt={BLOK_META[activeBlok.component].labelEn}
-                      className="w-full h-full object-cover"
-                    />
-                  </span>
+                  {(() => {
+                    const ActiveGlyph = BLOK_META[activeBlok.component].icon;
+                    return (
+                      <span className="w-6 h-6 rounded-lg bg-[#1D1D1F] text-white flex items-center justify-center shrink-0">
+                        <ActiveGlyph className="w-3.5 h-3.5" />
+                      </span>
+                    );
+                  })()}
                   <span className="text-[12px] font-semibold text-[#1D1D1F]">
                     {BLOK_META[activeBlok.component].labelDe}
                   </span>
