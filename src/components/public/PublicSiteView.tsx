@@ -116,13 +116,23 @@ function PublicSiteInner({
       {/* Apple-Sliced Translucent 44px Global Navigation Rail */}
       <header className="sticky top-0 z-30 border-b border-black/[0.08] bg-[#FBFBFD]/88 backdrop-blur-xl px-4 sm:px-8">
         <div className="max-w-[1120px] mx-auto h-11 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-3 sm:gap-7 min-w-0">
-            <Link
-              href="/"
-              className="font-editorial text-[16px] sm:text-[18px] font-semibold tracking-[-0.025em] text-[#1D1D1F] shrink-0"
-            >
-              MODUL®
-            </Link>
+          <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/"
+                className="font-editorial text-[16px] sm:text-[18px] font-semibold tracking-[-0.025em] text-[#1D1D1F]"
+              >
+                MODUL®
+              </Link>
+              <a
+                href="https://www.devdivo.my.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center rounded-full border border-black/[0.08] bg-[#F5F5F7] hover:bg-[#E8E8ED] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
+              >
+                by devdivo.my.id
+              </a>
+            </div>
 
             <nav className="flex items-center gap-2.5 sm:gap-6 text-[11.5px] sm:text-[12px] font-normal min-w-0">
               {navLinks.map((lnk) => {
@@ -453,8 +463,17 @@ function PublicSiteInner({
               : "Trade-in values vary by condition and configuration. Content bloks and catalog models are powered live by BlokWerk Headless CMS (Storyblok v2 Spec)."}
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              Copyright © 2026 MODUL® Hardware Labs Berlin GmbH · CDN cv={cv}
+            <div data-testid="devdivo-copyright">
+              Copyright © 2026{" "}
+              <a
+                href="https://www.devdivo.my.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#1D1D1F] underline underline-offset-2 hover:text-[#0071E3]"
+              >
+                devdivo.my.id
+              </a>{" "}
+              (Divo Tarjono) · MODUL® Hardware Labs Showcase · CDN cv={cv}
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <Link

@@ -157,7 +157,16 @@ function LoginFormContent() {
       </main>
 
       <footer className="text-center font-mono-tech text-[10.5px] text-[#6E6E73]">
-        HMAC-SHA256 HttpOnly Session · Protected /admin Middleware
+        Copyright © 2026{" "}
+        <a
+          href="https://www.devdivo.my.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-[#1D1D1F] underline hover:text-[#0071E3]"
+        >
+          devdivo.my.id
+        </a>{" "}
+        · Divo Tarjono · HMAC-SHA256 HttpOnly Session
       </footer>
     </div>
   );

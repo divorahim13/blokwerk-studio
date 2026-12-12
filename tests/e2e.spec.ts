@@ -170,9 +170,15 @@ test.describe("BlokWerk Studio Full Product E2E (Public Multi-Page + Auth + /adm
       path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_inquiries_inbox.png",
     });
 
-    // Visit Live Website (/) and confirm published headline + 3D icon Bento section render cleanly
+    // Visit Live Website (/) and confirm published headline + 3D icon Bento + devdivo.my.id copyright render cleanly
     await page.goto("/");
     await expect(page.locator("h1")).toContainText(publishedTitle);
+    const copyrightFooter = page.getByTestId("devdivo-copyright");
+    await expect(copyrightFooter).toContainText("devdivo.my.id");
+    await copyrightFooter.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_v5_footer_copyright.png",
+    });
     const b2 = page.getByTestId("rendered-blok-blk-kpi-02").getByText("Grade 5");
     await b2.scrollIntoViewIfNeeded();
     await page.screenshot({

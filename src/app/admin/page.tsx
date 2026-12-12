@@ -785,6 +785,24 @@ export default function AdminStudioPage() {
           />
         )}
       </main>
+
+      <footer className="px-4 sm:px-6 py-3 border-t border-black/[0.06] bg-white/70 text-center sm:text-left">
+        <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10.5px] text-[#6E6E73]">
+          <span>
+            Copyright © 2026{" "}
+            <a
+              href="https://www.devdivo.my.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D1D1F] underline hover:text-[#0071E3]"
+            >
+              devdivo.my.id
+            </a>{" "}
+            · Divo Tarjono · BlokWerk Studio Headless CMS
+          </span>
+          <span>Storyblok v2 Delivery API &amp; On-Demand ISR</span>
+        </div>
+      </footer>
     </div>
   );
 }
