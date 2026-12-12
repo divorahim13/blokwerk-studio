@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import type { EditorialGridBlok, Locale } from "@/domain/storyblokTypes";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { useStoreBagOptional } from "@/components/public/StoreBagContext";
+import { CmsImage } from "@/components/shared/CmsImage";
 import { ArrowLeftRight, ChevronRight, ShoppingBag, X } from "lucide-react";
 
 interface EditorialGridProps {
@@ -234,8 +235,7 @@ export function EditorialGrid({ blok, locale }: EditorialGridProps) {
 
                   {/* Seamless Product Frame */}
                   <div className="mt-6 overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <CmsImage
                       src={card.image}
                       alt={card.imageAlt[locale]}
                       className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.03] block"

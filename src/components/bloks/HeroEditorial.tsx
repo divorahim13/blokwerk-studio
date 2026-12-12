@@ -1,6 +1,7 @@
 "use client";
 
 import type { HeroEditorialBlok, Locale } from "@/domain/storyblokTypes";
+import { CmsImage } from "@/components/shared/CmsImage";
 import { ChevronRight } from "lucide-react";
 
 interface HeroEditorialProps {
@@ -122,8 +123,7 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
           }`}
         />
         <div className="relative mx-auto overflow-hidden rounded-[28px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <CmsImage
             src={blok.coverImage}
             alt={blok.coverAlt[locale]}
             className="w-full max-h-[510px] object-cover object-center block mx-auto transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.018]"

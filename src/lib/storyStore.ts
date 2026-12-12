@@ -20,6 +20,14 @@ import type {
 export const PUB_STATE_COOKIE = "bw_pub_state";
 export const DRAFT_STATE_COOKIE = "bw_draft_state";
 
+interface UploadedAssetRecord {
+  id: string;
+  filename: string;
+  mimeType: string;
+  buffer: Buffer;
+  createdAt: string;
+}
+
 interface CmsSpaceStore {
   cv: number;
   draftStories: Record<string, SbStoryData>;
@@ -27,6 +35,7 @@ interface CmsSpaceStore {
   schemas: SbComponentSchema[];
   revalidateLogs: RevalidateLogEntry[];
   inquiries: ClientInquiryRecord[];
+  uploadedAssets: Record<string, UploadedAssetRecord>;
 }
 
 function createInitialStore(): CmsSpaceStore {
@@ -66,6 +75,7 @@ function createInitialStore(): CmsSpaceStore {
         status: "neu",
       },
     ],
+    uploadedAssets: {},
   };
 }
 
@@ -372,4 +382,27 @@ export function updateInquiryStatus(
     item.id === id ? { ...item, status } : item,
   );
   return getInquiries();
+}
+
+export function saveUploadedAsset(
+  filename: string,
+  mimeType: string,
+  buffer: Buffer,
+): { id: string; url: string } {
+  const store = getStore();
+  if (!store.uploadedAssets) store.uploadedAssets = {};
+  const id = `up-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  store.uploadedAssets[id] = {
+    id,
+    filename,
+    mimeType,
+    buffer,
+    createdAt: new Date().toISOString(),
+  };
+  return { id, url: `/api/assets/${id}` };
+}
+
+export function getUploadedAsset(id: string): UploadedAssetRecord | null {
+  const store = getStore();
+  return store.uploadedAssets?.[id] ?? null;
 }

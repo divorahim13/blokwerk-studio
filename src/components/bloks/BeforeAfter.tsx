@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { BeforeAfterShowcaseBlok, Locale } from "@/domain/storyblokTypes";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { useStoreBagOptional } from "@/components/public/StoreBagContext";
+import { CmsImage } from "@/components/shared/CmsImage";
 import {
   Check,
   MoveHorizontal,
@@ -103,8 +104,7 @@ export function BeforeAfter({ blok, locale }: BeforeAfterProps) {
           <ScrollReveal className="lg:col-span-7 flex flex-col justify-between space-y-4">
             <div className="relative overflow-hidden rounded-[28px] bg-[#000000] select-none aspect-[4/3] shadow-[0_24px_56px_-24px_rgba(0,0,0,0.35)]">
               {/* Obsidian / Front Image */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <CmsImage
                 src={blok.afterImage}
                 alt={blok.afterLabel[locale]}
                 className={`absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -117,8 +117,7 @@ export function BeforeAfter({ blok, locale }: BeforeAfterProps) {
                 className="absolute inset-0 overflow-hidden"
                 style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <CmsImage
                   src={blok.beforeImage}
                   alt={blok.beforeLabel[locale]}
                   className={`w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${

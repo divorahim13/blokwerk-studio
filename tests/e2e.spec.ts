@@ -91,11 +91,38 @@ test.describe("BlokWerk Studio Full Product E2E (Public Multi-Page + Auth + /adm
     await expect(page).toHaveURL(/\/admin/);
     await expect(page.getByTestId("dynamic-section-renderer")).toBeVisible();
 
-    // Click Hero blok, edit Headline, verify Undo/Redo + Draft Diff Inspector + Draft isolation
+    // Click Hero blok, test photo replacement + real local photo upload, edit Headline, verify Undo/Redo
     await page.getByTestId("rendered-blok-blk-hero-01").click();
+    await page.getByTestId("hero-asset-asset-modul-m4-chip").click();
+    await expect(page.getByTestId("rendered-blok-blk-hero-01").locator("img")).toHaveAttribute(
+      "src",
+      /modul-chip-m4\.jpg/,
+    );
+
+    // Upload real PNG file via Upload button -> POST /api/assets
+    await page.getByTestId("hero-asset-upload-input").setInputFiles(
+      "C:/Users/MAS DIVO/.gemini/antigravity/scratch/blokwerk-studio/public/assets/modul-headphones.jpg",
+    );
+    await expect(page.getByTestId("media-upload-status")).toBeVisible();
+    await expect(page.getByTestId("rendered-blok-blk-hero-01").locator("img")).toHaveAttribute(
+      "src",
+      /\/api\/assets\/up-/,
+    );
+
+    // Switch back to Studio Titanium photo before publishing homepage showcase screenshot
+    await page.getByTestId("hero-asset-asset-modul-titanium").click();
+    await expect(page.getByTestId("rendered-blok-blk-hero-01").locator("img")).toHaveAttribute(
+      "src",
+      /modul-pro-titanium\.jpg/,
+    );
+
     const publishedTitle = "MODUL S1 Pro · Titan. Live über BlokWerk publiziert.";
     await page.getByTestId("field-hero-headline").fill(publishedTitle);
     await expect(page.getByTestId("story-sync-badge")).toContainText("Draft");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_v3_visual_editor.png",
+    });
 
     // Verify Undo & Redo buttons
     await page.getByTestId("undo-btn").click();

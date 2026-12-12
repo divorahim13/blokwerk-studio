@@ -400,7 +400,7 @@ export default function AdminStudioPage() {
   const publicHref = activeSlug === "home" ? "/" : `/${activeSlug}`;
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-[#F6F7F9] text-[#161616]">
+    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-[#F0F2F6] text-[#1D1D1F]">
       {/* Sleek Obsidian Precision Studio Header */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0D0D10]/95 backdrop-blur-xl text-[#F5F5F7] px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0 max-w-full">
