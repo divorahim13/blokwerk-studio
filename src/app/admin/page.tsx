@@ -402,21 +402,21 @@ export default function AdminStudioPage() {
   return (
     <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-[#F0F2F6] text-[#1D1D1F]">
       {/* Sleek Obsidian Precision Studio Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0D0D10]/95 backdrop-blur-xl text-[#F5F5F7] px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0 max-w-full">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0D0D10]/95 backdrop-blur-xl text-[#F5F5F7] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-full bg-white text-[#1D1D1F] flex items-center justify-center font-editorial font-bold text-sm leading-none">
+            <span className="w-7 h-7 rounded-full bg-white text-[#1D1D1F] flex items-center justify-center font-editorial font-bold text-sm leading-none shrink-0">
               M
             </span>
-            <div>
-              <div className="text-[13.5px] font-semibold leading-none text-white">
+            <div className="leading-tight">
+              <div className="text-[13px] font-semibold leading-none text-white whitespace-nowrap">
                 BlokWerk{" "}
                 <span className="font-mono-tech text-[10px] font-semibold text-[#2997FF]">
-                  Studio CMS
+                  Studio
                 </span>
               </div>
-              <div className="font-mono-tech text-[10px] text-[#A1A1A6]">
-                {currentUser ? `${currentUser.name} · ${currentUser.role}` : "Protected Space"}
+              <div className="font-mono-tech text-[9.5px] text-[#A1A1A6] whitespace-nowrap">
+                {currentUser ? currentUser.name : "Protected Space"}
               </div>
             </div>
           </div>
@@ -424,7 +424,7 @@ export default function AdminStudioPage() {
           <span className="hidden sm:inline text-white/15">|</span>
 
           {/* Story Route Selector + Add Page */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <select
               data-testid="story-slug-select"
               value={activeSlug}
@@ -435,7 +435,7 @@ export default function AdminStudioPage() {
                   draftStories[nextSlug]?.content.body[0]?._uid ?? null,
                 );
               }}
-              className="rounded-full border border-white/15 bg-white/8 px-3 py-1 font-mono-tech text-[11px] font-medium text-white cursor-pointer"
+              className="rounded-full border border-white/15 bg-white/8 px-2.5 py-1 font-mono-tech text-[10.5px] font-medium text-white cursor-pointer"
             >
               {slugList.map((s) => (
                 <option key={s} value={s} className="text-[#1D1D1F]">
@@ -447,7 +447,7 @@ export default function AdminStudioPage() {
               type="button"
               title="Neue Story erstellen"
               onClick={() => setShowNewStoryForm((v) => !v)}
-              className="bw-btn rounded-full border border-white/15 bg-white/8 hover:bg-white/15 p-1.5 text-white cursor-pointer"
+              className="bw-btn rounded-full border border-white/15 bg-white/8 hover:bg-white/15 p-1 text-white cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -458,7 +458,7 @@ export default function AdminStudioPage() {
             data-testid="story-sync-badge"
             onClick={() => setDiffDrawerOpen(true)}
             title="Draft vs. Published Diff öffnen"
-            className={`inline-flex items-center gap-1.5 font-mono-tech text-[10.5px] font-semibold rounded-full px-2.5 py-0.5 border cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1 font-mono-tech text-[10px] font-semibold rounded-full px-2 py-0.5 border cursor-pointer transition-colors whitespace-nowrap ${
               pendingDiffs.length > 0
                 ? "border-amber-400/45 bg-amber-400/15 text-amber-300 hover:bg-amber-400/25"
                 : "border-[#00B3B0]/40 bg-[#00B3B0]/15 text-[#4DE8E4] hover:bg-[#00B3B0]/25"
@@ -479,7 +479,7 @@ export default function AdminStudioPage() {
               disabled={currentUndoStack.length === 0}
               onClick={handleUndo}
               title={locale === "de" ? "Rückgängig (Undo)" : "Undo"}
-              className="rounded-full border border-white/15 bg-white/6 hover:bg-white/15 p-1.5 text-white disabled:opacity-30 cursor-pointer"
+              className="rounded-full border border-white/15 bg-white/6 hover:bg-white/15 p-1 text-white disabled:opacity-30 cursor-pointer"
             >
               <Undo2 className="w-3.5 h-3.5" />
             </button>
@@ -489,15 +489,15 @@ export default function AdminStudioPage() {
               disabled={currentRedoStack.length === 0}
               onClick={handleRedo}
               title={locale === "de" ? "Wiederholen (Redo)" : "Redo"}
-              className="rounded-full border border-white/15 bg-white/6 hover:bg-white/15 p-1.5 text-white disabled:opacity-30 cursor-pointer"
+              className="rounded-full border border-white/15 bg-white/6 hover:bg-white/15 p-1 text-white disabled:opacity-30 cursor-pointer"
             >
               <Redo2 className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto min-w-0 max-w-full">
-          <nav className="flex items-center rounded-full border border-white/12 bg-white/6 p-0.5 overflow-x-auto max-w-full w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
+          <nav className="flex items-center rounded-full border border-white/12 bg-white/6 p-0.5 overflow-x-auto max-w-full">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -510,14 +510,14 @@ export default function AdminStudioPage() {
                     setActiveTab(item.id);
                     if (item.id !== "editor") setLiveWebsiteMode(false);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-medium whitespace-nowrap cursor-pointer ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap cursor-pointer ${
                     active
                       ? "bg-white text-[#1D1D1F] font-semibold shadow-xs"
                       : "text-[#A1A1A6] hover:text-white"
                   }`}
                 >
                   <Icon
-                    className={`w-3.5 h-3.5 ${active ? "text-[#0071E3]" : "text-[#A1A1A6]"}`}
+                    className={`w-3 h-3 ${active ? "text-[#0071E3]" : "text-[#A1A1A6]"}`}
                   />
                   <span>{locale === "de" ? item.labelDe : item.labelEn}</span>
                 </button>
@@ -525,14 +525,14 @@ export default function AdminStudioPage() {
             })}
           </nav>
 
-          <div className="inline-flex rounded-full border border-white/12 bg-white/6 p-0.5 font-mono-tech text-[10.5px]">
+          <div className="inline-flex rounded-full border border-white/12 bg-white/6 p-0.5 font-mono-tech text-[10px]">
             {(["de", "en"] as const).map((lang) => (
               <button
                 key={lang}
                 type="button"
                 data-testid={`locale-${lang}`}
                 onClick={() => setLocale(lang)}
-                className={`rounded-full px-2.5 py-0.5 uppercase cursor-pointer ${
+                className={`rounded-full px-2 py-0.5 uppercase cursor-pointer ${
                   locale === lang
                     ? "bg-[#2997FF] text-white font-bold"
                     : "text-[#A1A1A6] hover:text-white"
@@ -546,10 +546,10 @@ export default function AdminStudioPage() {
           <Link
             href={publicHref}
             data-testid="view-live-site-link"
-            className="bw-btn inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 px-3 py-1.5 text-[11.5px] font-medium text-white"
+            className="bw-btn inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white whitespace-nowrap"
           >
             <span>Storefront</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#2997FF]" />
+            <ArrowUpRight className="w-3 h-3 text-[#2997FF]" />
           </Link>
 
           <button
@@ -557,10 +557,10 @@ export default function AdminStudioPage() {
             data-testid="save-draft-btn"
             disabled={isSavingDraft}
             onClick={() => void handleSaveDraftApi()}
-            className="bw-btn inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 px-3 py-1.5 text-[11.5px] font-medium text-white cursor-pointer"
+            className="bw-btn inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white whitespace-nowrap cursor-pointer"
           >
-            <Save className="w-3.5 h-3.5 text-amber-300" />
-            <span>{isSavingDraft ? "..." : "Save Draft"}</span>
+            <Save className="w-3 h-3 text-amber-300" />
+            <span>{isSavingDraft ? "..." : "Save"}</span>
           </button>
 
           <button
@@ -568,9 +568,9 @@ export default function AdminStudioPage() {
             data-testid="publish-btn"
             disabled={isPublishing}
             onClick={() => void handlePublish()}
-            className="bw-btn inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] px-3.5 py-1.5 text-[11.5px] font-medium text-white cursor-pointer"
+            className="bw-btn inline-flex items-center gap-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] px-3 py-1 text-[11px] font-medium text-white whitespace-nowrap cursor-pointer"
           >
-            <Rocket className="w-3.5 h-3.5" />
+            <Rocket className="w-3 h-3" />
             <span>{isPublishing ? "Publishing..." : "Publish"}</span>
           </button>
 
@@ -579,7 +579,7 @@ export default function AdminStudioPage() {
             data-testid="logout-btn"
             onClick={() => void handleLogout()}
             title="Abmelden"
-            className="bw-btn inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 hover:bg-rose-500/20 hover:text-rose-300 px-2.5 py-1.5 text-[11.5px] font-medium text-[#A1A1A6] cursor-pointer"
+            className="bw-btn inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 hover:bg-rose-500/20 hover:text-rose-300 p-1.5 text-[11px] font-medium text-[#A1A1A6] cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
           </button>
