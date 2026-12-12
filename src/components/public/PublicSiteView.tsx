@@ -16,7 +16,7 @@ import {
   Minus,
   Plus,
   ShoppingBag,
-  Sparkles,
+  SlidersHorizontal,
   Trash2,
   X,
 } from "lucide-react";
@@ -195,7 +195,7 @@ function PublicSiteInner({
             >
               {isAdminLoggedIn ? (
                 <>
-                  <Sparkles className="w-3 h-3 text-[#2997FF]" />
+                  <SlidersHorizontal className="w-3 h-3 text-[#2997FF]" />
                   <span>CMS</span>
                   <span className="hidden sm:inline">Studio</span>
                 </>

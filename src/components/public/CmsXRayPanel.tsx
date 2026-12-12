@@ -10,7 +10,6 @@ import {
   Code2,
   Copy,
   Layers,
-  Sparkles,
   X,
 } from "lucide-react";
 
@@ -115,7 +114,7 @@ export function CmsXRayPanel({
         >
           <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <Sparkles className="w-4 h-4 text-[#2997FF] shrink-0" />
+              <Code2 className="w-4 h-4 text-[#2997FF] shrink-0" />
               <div className="min-w-0">
                 <div className="text-[12px] font-semibold leading-tight truncate">
                   BlokWerk Headless X-Ray · /{story.full_slug}

@@ -21,14 +21,21 @@ test.describe("BlokWerk Studio Full Product E2E (Public Multi-Page + Auth + /adm
       path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_v2_hero.png",
     });
 
-    // Test Apple Keynote Highlights Chapter Switcher (M4 Neural -> Titanium)
-    await expect(page.getByTestId("keynote-highlight-stage")).toBeVisible();
-    await page.getByTestId("keynote-highlight-stage").scrollIntoViewIfNeeded();
+    // Test Apple Keynote Highlights Chapter Switcher & verify zero height shift when cycling slides
+    const stage = page.getByTestId("keynote-highlight-stage");
+    await expect(stage).toBeVisible();
+    await stage.scrollIntoViewIfNeeded();
+    const hBefore = (await stage.boundingBox())?.height ?? 0;
+    await page.getByTestId("highlight-dot-titanium").click();
+    await expect(stage).toContainText("CNC-gefräst");
+    await page.getByTestId("highlight-dot-display").click();
+    await page.getByTestId("highlight-dot-acoustics").click();
+    const hAfter = (await stage.boundingBox())?.height ?? 0;
+    expect(Math.abs(hAfter - hBefore)).toBeLessThanOrEqual(1);
+    await page.getByTestId("highlight-dot-silicon").click();
     await page.screenshot({
       path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_v2_highlights.png",
     });
-    await page.getByTestId("highlight-dot-titanium").click();
-    await expect(page.getByTestId("keynote-highlight-stage")).toContainText("CNC-gefräst");
 
     // Test interactive Configurator (1 TB + Trade-In -280 + Care+ +199 = 1.468 €) + Shopping Bag Drawer
     await page.getByTestId("config-tier-1024").click();

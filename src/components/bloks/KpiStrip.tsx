@@ -152,50 +152,52 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
           </div>
         </ScrollReveal>
 
-        {/* Apple Keynote Full-Stage Chapter Showcase */}
+        {/* Apple Keynote Full-Stage Chapter Showcase — Strict Fixed Height Prevents Page Jump on Autoplay */}
         <ScrollReveal>
           <div
             data-testid="keynote-highlight-stage"
-            className={`rounded-[26px] @lg:rounded-[32px] overflow-hidden grid grid-cols-1 @3xl:grid-cols-12 items-center transition-colors duration-500 shadow-[0_24px_64px_-28px_rgba(0,0,0,0.35)] ${
+            className={`rounded-[26px] @lg:rounded-[32px] overflow-hidden grid grid-cols-1 @3xl:grid-cols-12 items-stretch border transition-colors duration-500 shadow-[0_24px_64px_-28px_rgba(0,0,0,0.35)] @3xl:h-[420px] ${
               activeChapter.darkStage
-                ? "bg-[#09090B] text-[#F5F5F7]"
-                : "bg-[#F5F5F7] text-[#1D1D1F] border border-black/[0.06]"
+                ? "bg-[#09090B] text-[#F5F5F7] border-white/[0.08]"
+                : "bg-[#F5F5F7] text-[#1D1D1F] border-black/[0.06]"
             }`}
           >
-            <div className="@3xl:col-span-5 p-6 @lg:p-8 @4xl:p-10 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span
-                  className={`font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.1em] ${
-                    activeChapter.darkStage ? "text-[#2997FF]" : "text-[#0071E3]"
+            <div className="@3xl:col-span-5 p-6 @lg:p-8 @4xl:p-10 flex flex-col justify-between min-h-[300px] @3xl:min-h-0 @3xl:h-full">
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    className={`font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.1em] ${
+                      activeChapter.darkStage ? "text-[#2997FF]" : "text-[#0071E3]"
+                    }`}
+                  >
+                    {locale === "de" ? activeChapter.tagDe : activeChapter.tagEn}
+                  </span>
+                  <span
+                    className={`font-mono-tech text-[10.5px] font-semibold rounded-full px-2.5 py-0.5 shrink-0 ${
+                      activeChapter.darkStage
+                        ? "bg-white/10 text-white"
+                        : "bg-black/[0.06] text-[#1D1D1F]"
+                    }`}
+                  >
+                    {activeChapter.stat}
+                  </span>
+                </div>
+
+                <h3 className="font-editorial text-[24px] @lg:text-[26px] @4xl:text-[32px] font-semibold leading-[1.12] tracking-[-0.025em] line-clamp-3">
+                  {locale === "de" ? activeChapter.titleDe : activeChapter.titleEn}
+                </h3>
+
+                <p
+                  className={`text-[14px] @lg:text-[14.5px] leading-relaxed line-clamp-3 ${
+                    activeChapter.darkStage ? "text-[#A1A1A6]" : "text-[#6E6E73]"
                   }`}
                 >
-                  {locale === "de" ? activeChapter.tagDe : activeChapter.tagEn}
-                </span>
-                <span
-                  className={`font-mono-tech text-[10.5px] font-semibold rounded-full px-2.5 py-0.5 shrink-0 ${
-                    activeChapter.darkStage
-                      ? "bg-white/10 text-white"
-                      : "bg-black/[0.06] text-[#1D1D1F]"
-                  }`}
-                >
-                  {activeChapter.stat}
-                </span>
+                  {locale === "de" ? activeChapter.subDe : activeChapter.subEn}
+                </p>
               </div>
 
-              <h3 className="font-editorial text-[24px] @lg:text-[28px] @4xl:text-[34px] font-semibold leading-[1.12] tracking-[-0.025em]">
-                {locale === "de" ? activeChapter.titleDe : activeChapter.titleEn}
-              </h3>
-
-              <p
-                className={`text-[14px] @lg:text-[15px] leading-relaxed ${
-                  activeChapter.darkStage ? "text-[#A1A1A6]" : "text-[#6E6E73]"
-                }`}
-              >
-                {locale === "de" ? activeChapter.subDe : activeChapter.subEn}
-              </p>
-
               {/* Quick Chapter Switch Pills */}
-              <div className="pt-1 flex flex-wrap gap-1.5">
+              <div className="pt-4 flex flex-wrap gap-1.5 shrink-0">
                 {KEYNOTE_CHAPTERS.map((chap, idx) => {
                   const active = idx === chapterIdx;
                   return (
@@ -223,11 +225,11 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
               </div>
             </div>
 
-            <div className="@3xl:col-span-7 relative overflow-hidden aspect-[16/10] @3xl:aspect-[16/9]">
+            <div className="@3xl:col-span-7 relative overflow-hidden h-[240px] @lg:h-[300px] @3xl:h-full">
               <CmsImage
                 src={activeChapter.image}
                 alt={locale === "de" ? activeChapter.titleDe : activeChapter.titleEn}
-                className="w-full h-full object-cover object-center bw-fade-in block"
+                className="w-full h-full object-cover object-center transition-opacity duration-300 block"
               />
             </div>
           </div>

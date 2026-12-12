@@ -31,23 +31,17 @@ import {
   ArrowUp,
   Check,
   Copy,
-  Cpu,
   Eye,
   EyeOff,
   FileCode2,
   GripVertical,
-  HelpCircle,
   Image as ImageIcon,
   Laptop,
   Layers,
-  LayoutGrid,
   Maximize2,
-  Megaphone,
   Minimize2,
   Plus,
-  SlidersHorizontal,
   Smartphone,
-  Sparkles,
   Tablet,
   Trash2,
   Upload,
@@ -69,43 +63,37 @@ type InspectorTab = "content" | "media" | "seo";
 
 const BLOK_META: Record<
   SbComponentKey,
-  { labelDe: string; labelEn: string; icon: typeof Sparkles; accent: string }
+  { labelDe: string; labelEn: string; iconSrc: string }
 > = {
   hero_editorial: {
     labelDe: "Flagship Hero Stage",
     labelEn: "Flagship Hero Stage",
-    icon: Sparkles,
-    accent: "bg-sky-500/12 text-sky-700",
+    iconSrc: "/assets/blok-icon-hero.jpg",
   },
   kpi_strip: {
     labelDe: "Keynote & Bento Matrix",
     labelEn: "Keynote & Bento Matrix",
-    icon: Cpu,
-    accent: "bg-indigo-500/12 text-indigo-700",
+    iconSrc: "/assets/blok-icon-bento.jpg",
   },
   before_after_showcase: {
     labelDe: "Finish-Konfigurator",
     labelEn: "Finish Configurator",
-    icon: SlidersHorizontal,
-    accent: "bg-amber-500/12 text-amber-700",
+    iconSrc: "/assets/blok-icon-config.jpg",
   },
   editorial_grid: {
     labelDe: "Produkt-Lineup Grid",
     labelEn: "Product Lineup Grid",
-    icon: LayoutGrid,
-    accent: "bg-emerald-500/12 text-emerald-700",
+    iconSrc: "/assets/blok-icon-grid.jpg",
   },
   faq_accordion: {
     labelDe: "Technische FAQ",
     labelEn: "Technical FAQ",
-    icon: HelpCircle,
-    accent: "bg-slate-500/12 text-slate-700",
+    iconSrc: "/assets/blok-icon-faq.jpg",
   },
   cta_banner: {
     labelDe: "Pre-Order Stage",
     labelEn: "Pre-Order Banner",
-    icon: Megaphone,
-    accent: "bg-rose-500/12 text-rose-700",
+    iconSrc: "/assets/blok-icon-cta.jpg",
   },
 };
 
@@ -1090,7 +1078,6 @@ export function VisualEditorWorkspace({
               <div className="grid grid-cols-1 gap-1.5">
                 {schemas.map((sc) => {
                   const meta = BLOK_META[sc.name];
-                  const Icon = meta.icon;
                   return (
                     <button
                       key={sc.name}
@@ -1100,8 +1087,12 @@ export function VisualEditorWorkspace({
                       className="bw-btn flex items-center justify-between rounded-xl border border-black/[0.06] bg-white hover:border-[#0071E3] px-2.5 py-2 text-left cursor-pointer"
                     >
                       <span className="flex items-center gap-2 text-[11.5px] font-medium text-[#1D1D1F]">
-                        <span className={`w-5 h-5 rounded-md flex items-center justify-center ${meta.accent}`}>
-                          <Icon className="w-3 h-3" />
+                        <span className="w-6 h-6 rounded-lg overflow-hidden border border-black/[0.08] bg-[#F3F4F6] shrink-0">
+                          <CmsImage
+                            src={meta.iconSrc}
+                            alt={sc.displayName}
+                            className="w-full h-full object-cover"
+                          />
                         </span>
                         <span>{sc.displayName}</span>
                       </span>
@@ -1120,7 +1111,6 @@ export function VisualEditorWorkspace({
               const selected = activeBlok?._uid === blok._uid;
               const isDropTarget = dragOverUid === blok._uid && draggedUid !== blok._uid;
               const meta = BLOK_META[blok.component];
-              const Icon = meta.icon;
 
               return (
                 <div
@@ -1157,8 +1147,12 @@ export function VisualEditorWorkspace({
                 >
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     <GripVertical className="w-3.5 h-3.5 text-[#86868B] shrink-0 cursor-grab active:cursor-grabbing" />
-                    <span className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${meta.accent}`}>
-                      <Icon className="w-3.5 h-3.5" />
+                    <span className="w-8 h-8 rounded-xl overflow-hidden border border-black/[0.08] bg-[#F3F4F6] shrink-0 shadow-2xs">
+                      <CmsImage
+                        src={meta.iconSrc}
+                        alt={meta.labelEn}
+                        className="w-full h-full object-cover"
+                      />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[12px] font-semibold text-[#1D1D1F] truncate">
@@ -1654,7 +1648,13 @@ export function VisualEditorWorkspace({
             <div className="space-y-3">
               <div className="flex items-center justify-between border-b border-black/[0.06] pb-2">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#0071E3]" />
+                  <span className="w-6 h-6 rounded-lg overflow-hidden border border-black/[0.08] bg-[#F3F4F6] shrink-0">
+                    <CmsImage
+                      src={BLOK_META[activeBlok.component].iconSrc}
+                      alt={BLOK_META[activeBlok.component].labelEn}
+                      className="w-full h-full object-cover"
+                    />
+                  </span>
                   <span className="text-[12px] font-semibold text-[#1D1D1F]">
                     {BLOK_META[activeBlok.component].labelDe}
                   </span>
