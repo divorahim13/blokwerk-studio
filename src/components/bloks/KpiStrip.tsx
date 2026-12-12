@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import type { KpiStripBlok, Locale } from "@/domain/storyblokTypes";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
-import { Cpu, Layers, Pause, Play, Zap } from "lucide-react";
+import { CmsImage } from "@/components/shared/CmsImage";
+import { Pause, Play } from "lucide-react";
 
 interface KpiStripProps {
   blok: KpiStripBlok;
@@ -43,7 +44,7 @@ const KEYNOTE_CHAPTERS = [
     titleEn: "2,400 nits peak brightness. Adaptive 1 to 120 Hz.",
     subDe: "Entspiegeltes Frontglas mit werkskalibrierter 100 % DCI-P3 Farbtreue unter Delta-E < 0,8.",
     subEn: "Anti-reflective ceramic front glass calibrated at the factory to Delta-E < 0.8 DCI-P3.",
-    stat: "ΔE < 0.8",
+    stat: "Delta-E < 0.8",
     image: "/assets/modul-pro-graphite.jpg",
     darkStage: false,
   },
@@ -61,8 +62,22 @@ const KEYNOTE_CHAPTERS = [
   },
 ] as const;
 
+const BENTO_ICONS = [
+  {
+    src: "/assets/modul-icon-silicon.jpg",
+    alt: "M4 Neural Silicon 3D Render",
+  },
+  {
+    src: "/assets/modul-icon-titanium.jpg",
+    alt: "Grade 5 Titanium and Sapphire 3D Render",
+  },
+  {
+    src: "/assets/modul-icon-battery.jpg",
+    alt: "Dual-Cell Power Module 3D Render",
+  },
+] as const;
+
 export function KpiStrip({ blok, locale }: KpiStripProps) {
-  const icons = [Cpu, Layers, Zap] as const;
   const [chapterIdx, setChapterIdx] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
 
@@ -79,22 +94,22 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
   return (
     <section
       id="highlights"
-      className="px-5 sm:px-10 py-14 sm:py-20 bg-[#FFFFFF] text-[#1D1D1F]"
+      className="px-4 @lg:px-8 @4xl:px-10 py-10 @lg:py-14 @4xl:py-20 bg-[#FFFFFF] text-[#1D1D1F]"
     >
-      <div className="max-w-[1120px] mx-auto space-y-10 sm:space-y-12">
+      <div className="max-w-[1120px] mx-auto space-y-8 @lg:space-y-11">
         <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0071E3]">
+          <div className="flex flex-col @3xl:flex-row @3xl:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="text-[11px] @lg:text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0071E3]">
                 {locale === "de" ? "DIE HIGHLIGHTS" : "THE HIGHLIGHTS"}
               </div>
-              <h2 className="font-editorial text-[32px] sm:text-[46px] font-semibold leading-[1.06] tracking-[-0.032em] text-[#1D1D1F]">
+              <h2 className="font-editorial text-[28px] @lg:text-[36px] @4xl:text-[46px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F]">
                 {blok.sectionTitle[locale]}
               </h2>
             </div>
 
             {/* Interactive Keynote Chapter Controls */}
-            <div className="inline-flex items-center gap-2 self-start md:self-auto">
+            <div className="inline-flex items-center gap-2 self-start @3xl:self-auto shrink-0">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] border border-black/[0.06] px-3 py-2">
                 {KEYNOTE_CHAPTERS.map((chap, idx) => {
                   const isActive = idx === chapterIdx;
@@ -125,7 +140,7 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
                   e.stopPropagation();
                   setAutoPlay((v) => !v);
                 }}
-                className="w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/[0.06] flex items-center justify-center text-[#1D1D1F] cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/[0.06] flex items-center justify-center text-[#1D1D1F] cursor-pointer shrink-0"
               >
                 {autoPlay ? (
                   <Pause className="w-3.5 h-3.5" />
@@ -141,14 +156,14 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
         <ScrollReveal>
           <div
             data-testid="keynote-highlight-stage"
-            className={`rounded-[32px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center transition-colors duration-500 shadow-[0_24px_64px_-28px_rgba(0,0,0,0.35)] ${
+            className={`rounded-[26px] @lg:rounded-[32px] overflow-hidden grid grid-cols-1 @3xl:grid-cols-12 items-center transition-colors duration-500 shadow-[0_24px_64px_-28px_rgba(0,0,0,0.35)] ${
               activeChapter.darkStage
                 ? "bg-[#09090B] text-[#F5F5F7]"
                 : "bg-[#F5F5F7] text-[#1D1D1F] border border-black/[0.06]"
             }`}
           >
-            <div className="lg:col-span-5 p-7 sm:p-10 space-y-4">
-              <div className="flex items-center justify-between gap-2">
+            <div className="@3xl:col-span-5 p-6 @lg:p-8 @4xl:p-10 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
                   className={`font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.1em] ${
                     activeChapter.darkStage ? "text-[#2997FF]" : "text-[#0071E3]"
@@ -157,7 +172,7 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
                   {locale === "de" ? activeChapter.tagDe : activeChapter.tagEn}
                 </span>
                 <span
-                  className={`font-mono-tech text-[11px] font-semibold rounded-full px-2.5 py-0.5 ${
+                  className={`font-mono-tech text-[10.5px] font-semibold rounded-full px-2.5 py-0.5 shrink-0 ${
                     activeChapter.darkStage
                       ? "bg-white/10 text-white"
                       : "bg-black/[0.06] text-[#1D1D1F]"
@@ -167,12 +182,12 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
                 </span>
               </div>
 
-              <h3 className="font-editorial text-[26px] sm:text-[34px] font-semibold leading-[1.1] tracking-[-0.028em]">
+              <h3 className="font-editorial text-[24px] @lg:text-[28px] @4xl:text-[34px] font-semibold leading-[1.12] tracking-[-0.025em]">
                 {locale === "de" ? activeChapter.titleDe : activeChapter.titleEn}
               </h3>
 
               <p
-                className={`text-[14.5px] sm:text-[15.5px] leading-relaxed ${
+                className={`text-[14px] @lg:text-[15px] leading-relaxed ${
                   activeChapter.darkStage ? "text-[#A1A1A6]" : "text-[#6E6E73]"
                 }`}
               >
@@ -180,7 +195,7 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
               </p>
 
               {/* Quick Chapter Switch Pills */}
-              <div className="pt-2 flex flex-wrap gap-1.5">
+              <div className="pt-1 flex flex-wrap gap-1.5">
                 {KEYNOTE_CHAPTERS.map((chap, idx) => {
                   const active = idx === chapterIdx;
                   return (
@@ -191,7 +206,7 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
                         e.stopPropagation();
                         setChapterIdx(idx);
                       }}
-                      className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                      className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         active
                           ? activeChapter.darkStage
                             ? "bg-white text-[#1D1D1F]"
@@ -208,10 +223,8 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-7 relative overflow-hidden aspect-[16/10] sm:aspect-[16/9]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                key={activeChapter.image}
+            <div className="@3xl:col-span-7 relative overflow-hidden aspect-[16/10] @3xl:aspect-[16/9]">
+              <CmsImage
                 src={activeChapter.image}
                 alt={locale === "de" ? activeChapter.titleDe : activeChapter.titleEn}
                 className="w-full h-full object-cover object-center bw-fade-in block"
@@ -220,46 +233,55 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
           </div>
         </ScrollReveal>
 
-        {/* Asymmetric CMS-Driven Pro Bento Spec Matrix */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        {/* Container-Responsive Pro Bento Matrix with Bespoke Nano Banana 3D Hardware Icons */}
+        <div className="grid grid-cols-1 @xl:grid-cols-2 @5xl:grid-cols-12 gap-4 @lg:gap-5">
           {blok.metrics.map((metric, index) => {
             const isHeroTile = index === 0;
-            const IconComp = icons[index % icons.length]!;
+            const iconAsset = BENTO_ICONS[index % BENTO_ICONS.length]!;
+            const spanClass = isHeroTile
+              ? "@xl:col-span-2 @5xl:col-span-6"
+              : "@xl:col-span-1 @5xl:col-span-3";
+
             return (
               <ScrollReveal
                 key={metric._uid}
-                delayMs={index * 70}
-                className={isHeroTile ? "md:col-span-6" : "md:col-span-3"}
+                delayMs={index * 60}
+                className={spanClass}
               >
                 <div
-                  className={`h-full rounded-[28px] p-7 sm:p-8 flex flex-col justify-between min-h-[210px] transition-transform duration-300 hover:-translate-y-0.5 ${
+                  className={`h-full rounded-[26px] p-6 @4xl:p-7 flex flex-col justify-between min-h-[216px] transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden ${
                     isHeroTile
-                      ? "bg-[#101012] text-[#F5F5F7] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]"
-                      : "bg-[#F5F5F7] text-[#1D1D1F] border border-black/[0.04]"
+                      ? "bg-[#09090B] text-[#F5F5F7] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]"
+                      : "bg-[#F5F5F7] text-[#1D1D1F] border border-black/[0.05]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span
-                      className={`w-9 h-9 rounded-full flex items-center justify-center ${
+                  <div className="flex items-start justify-between gap-3">
+                    {/* Bespoke 3D Studio Hardware Render Icon */}
+                    <div
+                      className={`w-14 h-14 rounded-2xl overflow-hidden shrink-0 ${
                         isHeroTile
-                          ? "bg-white/10 text-[#2997FF]"
-                          : "bg-white text-[#1D1D1F] shadow-2xs"
+                          ? "border border-white/10 bg-[#09090B]"
+                          : "border border-black/[0.06] bg-[#F5F5F7] shadow-2xs"
                       }`}
                     >
-                      <IconComp className="w-4 h-4" />
-                    </span>
+                      <CmsImage
+                        src={iconAsset.src}
+                        alt={iconAsset.alt}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                     <span
-                      className={`font-mono-tech text-[10.5px] uppercase tracking-wider ${
+                      className={`font-mono-tech text-[10px] uppercase tracking-wider shrink-0 pt-1 ${
                         isHeroTile ? "text-white/50" : "text-[#6E6E73]"
                       }`}
                     >
-                      0{index + 1} · CMS SPEC
+                      0{index + 1} · SPEC
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 pt-6">
+                  <div className="space-y-1.5 pt-5">
                     <div
-                      className={`font-editorial text-[38px] sm:text-[44px] font-semibold leading-none tracking-[-0.035em] ${
+                      className={`font-editorial text-[30px] @2xl:text-[34px] @5xl:text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] break-words ${
                         isHeroTile
                           ? "bg-gradient-to-r from-white via-[#E5E5EA] to-[#98989D] bg-clip-text text-transparent"
                           : "text-[#1D1D1F]"
@@ -268,14 +290,14 @@ export function KpiStrip({ blok, locale }: KpiStripProps) {
                       {metric.value}
                     </div>
                     <div
-                      className={`text-[15px] font-semibold leading-snug ${
+                      className={`text-[14.5px] font-semibold leading-snug ${
                         isHeroTile ? "text-[#F5F5F7]" : "text-[#1D1D1F]"
                       }`}
                     >
                       {metric.label[locale]}
                     </div>
                     <div
-                      className={`text-[12.5px] ${
+                      className={`text-[12.5px] leading-relaxed ${
                         isHeroTile ? "text-[#A1A1A6]" : "text-[#6E6E73]"
                       }`}
                     >

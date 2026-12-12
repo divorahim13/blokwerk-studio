@@ -468,7 +468,7 @@ export default function AdminStudioPage() {
             <span>
               {pendingDiffs.length > 0
                 ? `Draft (${pendingDiffs.length})`
-                : "Published ✓"}
+                : "Published"}
             </span>
           </button>
 

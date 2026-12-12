@@ -55,19 +55,19 @@ export function CtaBanner({ blok, locale, sourceSlug = "home" }: CtaBannerProps)
 
   return (
     <section
-      className={`px-5 sm:px-10 py-16 sm:py-20 transition-colors ${
+      className={`px-4 @lg:px-8 @4xl:px-10 py-12 @lg:py-16 @4xl:py-20 transition-colors ${
         isAccent ? "bg-[#0071E3] text-white" : "bg-[#000000] text-[#F5F5F7]"
       }`}
     >
-      <div className="max-w-[920px] mx-auto text-center space-y-5">
+      <div className="max-w-[920px] mx-auto text-center space-y-4 @lg:space-y-5">
         <div
-          className={`text-[12px] font-semibold uppercase tracking-[0.08em] ${
+          className={`text-[11px] @lg:text-[12px] font-semibold uppercase tracking-[0.08em] ${
             isAccent ? "text-white/80" : "text-[#2997FF]"
           }`}
         >
           {blok.eyebrow[locale]}
         </div>
-        <h2 className="font-editorial text-[34px] sm:text-[50px] font-semibold leading-[1.06] tracking-[-0.03em]">
+        <h2 className="font-editorial text-[28px] @lg:text-[40px] @4xl:text-[50px] font-semibold leading-[1.08] tracking-[-0.03em]">
           {blok.headline[locale]}
         </h2>
 

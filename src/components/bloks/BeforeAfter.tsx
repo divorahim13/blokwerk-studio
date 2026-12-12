@@ -82,26 +82,26 @@ export function BeforeAfter({ blok, locale }: BeforeAfterProps) {
   return (
     <section
       id="before-after"
-      className="px-5 sm:px-10 py-14 sm:py-20 bg-[#F5F5F7] text-[#1D1D1F]"
+      className="px-4 @lg:px-8 @4xl:px-10 py-10 @lg:py-14 @4xl:py-20 bg-[#F5F5F7] text-[#1D1D1F]"
     >
-      <div className="max-w-[1120px] mx-auto space-y-10">
+      <div className="max-w-[1120px] mx-auto space-y-8 @lg:space-y-10">
         <ScrollReveal>
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0071E3]">
+          <div className="text-center max-w-3xl mx-auto space-y-2.5">
+            <div className="text-[11px] @lg:text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0071E3]">
               {blok.eyebrow[locale]}
             </div>
-            <h2 className="font-editorial text-[34px] sm:text-[48px] font-semibold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F]">
+            <h2 className="font-editorial text-[28px] @lg:text-[38px] @4xl:text-[48px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F]">
               {blok.heading[locale]}
             </h2>
-            <p className="text-[16px] sm:text-[18px] text-[#6E6E73] leading-relaxed">
+            <p className="text-[14.5px] @lg:text-[16px] @4xl:text-[18px] text-[#6E6E73] leading-relaxed">
               {blok.description[locale]}
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-6 items-stretch">
           {/* Interactive Finish Scrubber Studio with Detail Zoom */}
-          <ScrollReveal className="lg:col-span-7 flex flex-col justify-between space-y-4">
+          <ScrollReveal className="@4xl:col-span-7 flex flex-col justify-between space-y-4">
             <div className="relative overflow-hidden rounded-[28px] bg-[#000000] select-none aspect-[4/3] shadow-[0_24px_56px_-24px_rgba(0,0,0,0.35)]">
               {/* Obsidian / Front Image */}
               <CmsImage
@@ -223,7 +223,7 @@ export function BeforeAfter({ blok, locale }: BeforeAfterProps) {
           {/* Apple Store Full Configurator Card */}
           <ScrollReveal
             delayMs={80}
-            className="lg:col-span-5 rounded-[28px] bg-[#FFFFFF] p-7 sm:p-8 flex flex-col justify-between shadow-[0_14px_40px_-20px_rgba(0,0,0,0.08)] border border-black/[0.04]"
+            className="@4xl:col-span-5 rounded-[28px] bg-[#FFFFFF] p-6 @lg:p-8 flex flex-col justify-between shadow-[0_14px_40px_-20px_rgba(0,0,0,0.08)] border border-black/[0.04]"
           >
             <div className="space-y-5">
               <div>
@@ -284,7 +284,7 @@ export function BeforeAfter({ blok, locale }: BeforeAfterProps) {
                 <div className="text-[12.5px] font-semibold text-[#1D1D1F]">
                   {locale === "de" ? "Speicherkapazität" : "Storage Capacity"}
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 @sm:grid-cols-3 gap-2">
                   {STORAGE_TIERS.map((tier) => {
                     const active = tier.id === storageId;
                     return (
@@ -347,7 +347,7 @@ export function BeforeAfter({ blok, locale }: BeforeAfterProps) {
                       tradeInActive ? "text-[#0071E3]" : "text-[#6E6E73]"
                     }`}
                   >
-                    {tradeInActive ? "Aktiv ✓" : "-280 €"}
+                    {tradeInActive ? "Aktiv" : "-280 €"}
                   </span>
                 </button>
 
@@ -382,7 +382,7 @@ export function BeforeAfter({ blok, locale }: BeforeAfterProps) {
                       carePlusActive ? "text-[#0071E3]" : "text-[#6E6E73]"
                     }`}
                   >
-                    {carePlusActive ? "Aktiv ✓" : "+199 €"}
+                    {carePlusActive ? "Aktiv" : "+199 €"}
                   </span>
                 </button>
               </div>

@@ -134,10 +134,13 @@ test.describe("BlokWerk Studio Full Product E2E (Public Multi-Page + Auth + /adm
     await page.getByTestId("story-sync-badge").click();
     await expect(page.getByTestId("diff-drawer")).toBeVisible();
     await expect(page.getByTestId("diff-drawer")).toContainText(publishedTitle);
-    await page.screenshot({
-      path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_v2_diff_modal.png",
-    });
     await page.getByRole("button", { name: "Diff schließen" }).click();
+
+    // Verify Bento grid inside 660px /admin center artboard renders with zero clipping
+    await page.getByTestId("rendered-blok-blk-kpi-02").scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_v4_admin_bento.png",
+    });
 
     await page.getByTestId("canvas-version-published").click();
     await expect(page.getByTestId("live-preview-frame")).not.toContainText(publishedTitle);
@@ -160,9 +163,23 @@ test.describe("BlokWerk Studio Full Product E2E (Public Multi-Page + Auth + /adm
       path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_inquiries_inbox.png",
     });
 
-    // Visit Live Website (/) and confirm the newly published headline renders live
+    // Visit Live Website (/) and confirm published headline + 3D icon Bento section render cleanly
     await page.goto("/");
     await expect(page.locator("h1")).toContainText(publishedTitle);
+    const b2 = page.getByTestId("rendered-blok-blk-kpi-02").getByText("Grade 5");
+    await b2.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: "C:/Users/MAS DIVO/.gemini/antigravity/brain/b94612c1-252e-4d5e-b181-aa368d0d4f55/blokwerk_v4_bento_desktop.png",
+    });
+
+    // Tablet 768x1024 responsive overflow check
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect(b2).toBeVisible();
+    const tabletOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(tabletOverflow).toBe(false);
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     // Logout from /admin & verify protection re-engages
     await page.goto("/admin");

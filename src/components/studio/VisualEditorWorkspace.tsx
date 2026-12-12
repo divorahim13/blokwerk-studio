@@ -132,6 +132,7 @@ export function VisualEditorWorkspace({
   const [uploadingAsset, setUploadingAsset] = useState(false);
   const [uploadStatusMsg, setUploadStatusMsg] = useState<string | null>(null);
   const [customUrlDraft, setCustomUrlDraft] = useState("");
+  const [mobilePane, setMobilePane] = useState<"layers" | "canvas" | "inspector">("canvas");
   const heroUploadInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -1017,10 +1018,41 @@ export function VisualEditorWorkspace({
   };
 
   return (
-    <div className="bw-fade-in grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+    <div className="bw-fade-in space-y-3">
+      {/* Compact Tablet / Mobile Pane Switcher (< 1280px) */}
+      {!liveWebsiteMode && (
+        <div className="xl:hidden grid grid-cols-3 rounded-full bg-white p-1 border border-black/[0.08] shadow-xs text-[11.5px] font-medium">
+          {(
+            [
+              { id: "layers", label: locale === "de" ? "Sektionen" : "Layers" },
+              { id: "canvas", label: "Canvas" },
+              { id: "inspector", label: locale === "de" ? "Foto & Felder" : "Inspector" },
+            ] as const
+          ).map((pane) => (
+            <button
+              key={pane.id}
+              type="button"
+              onClick={() => setMobilePane(pane.id)}
+              className={`rounded-full py-1.5 cursor-pointer transition-all ${
+                mobilePane === pane.id
+                  ? "bg-[#1D1D1F] text-white font-semibold"
+                  : "text-[#6E6E73]"
+              }`}
+            >
+              {pane.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
       {/* Left Pane: Pro Layer Outliner & Section Catalog */}
       {!liveWebsiteMode && (
-        <aside className="xl:col-span-3 rounded-[22px] bg-[#FFFFFF] border border-black/[0.06] shadow-[0_14px_38px_-18px_rgba(0,0,0,0.08)] p-4 space-y-3.5 xl:sticky xl:top-20">
+        <aside
+          className={`${
+            mobilePane === "layers" ? "block" : "hidden xl:block"
+          } xl:col-span-3 rounded-[22px] bg-[#FFFFFF] border border-black/[0.06] shadow-[0_14px_38px_-18px_rgba(0,0,0,0.08)] p-4 space-y-3.5 xl:sticky xl:top-20`}
+        >
           <div className="flex items-center justify-between gap-2 border-b border-black/[0.06] pb-3">
             <div className="flex items-center gap-2">
               <span className="w-7 h-7 rounded-xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center">
@@ -1205,7 +1237,11 @@ export function VisualEditorWorkspace({
 
       {/* Center Pane: Dotted Modern Artboard Stage */}
       <section
-        className={`${liveWebsiteMode ? "xl:col-span-12" : "xl:col-span-6"} rounded-[24px] border border-black/[0.07] bg-[#E8EBEF] overflow-hidden flex flex-col shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]`}
+        className={`${
+          liveWebsiteMode
+            ? "xl:col-span-12 block"
+            : `${mobilePane === "canvas" ? "flex" : "hidden xl:flex"} xl:col-span-6`
+        } rounded-[24px] border border-black/[0.07] bg-[#E8EBEF] overflow-hidden flex-col shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]`}
         style={{
           backgroundImage: "radial-gradient(#C8CFD8 1px, transparent 1px)",
           backgroundSize: "18px 18px",
@@ -1349,7 +1385,11 @@ export function VisualEditorWorkspace({
 
       {/* Right Pane: Pro Property & Media Studio Inspector */}
       {!liveWebsiteMode && (
-        <aside className="xl:col-span-3 rounded-[22px] bg-[#FFFFFF] border border-black/[0.06] shadow-[0_14px_38px_-18px_rgba(0,0,0,0.08)] p-4 space-y-4 xl:sticky xl:top-20">
+        <aside
+          className={`${
+            mobilePane === "inspector" ? "block" : "hidden xl:block"
+          } xl:col-span-3 rounded-[22px] bg-[#FFFFFF] border border-black/[0.06] shadow-[0_14px_38px_-18px_rgba(0,0,0,0.08)] p-4 space-y-4 xl:sticky xl:top-20`}
+        >
           {/* Inspector Mode Segmented Pill */}
           <div className="grid grid-cols-3 rounded-full bg-[#F2F3F5] p-1 text-[11px] font-medium">
             <button
@@ -1629,6 +1669,7 @@ export function VisualEditorWorkspace({
           )}
         </aside>
       )}
+      </div>
     </div>
   );
 }

@@ -86,13 +86,13 @@ export function EditorialGrid({ blok, locale }: EditorialGridProps) {
   return (
     <section
       id="grid"
-      className="px-5 sm:px-10 py-16 sm:py-20 bg-[#FFFFFF] text-[#1D1D1F]"
+      className="px-4 @lg:px-8 @4xl:px-10 py-12 @lg:py-16 @4xl:py-20 bg-[#FFFFFF] text-[#1D1D1F]"
     >
-      <div className="max-w-[1120px] mx-auto space-y-10">
+      <div className="max-w-[1120px] mx-auto space-y-8 @lg:space-y-10">
         <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div className="flex flex-col @3xl:flex-row @3xl:items-end justify-between gap-4">
             <div className="space-y-2">
-              <h2 className="font-editorial text-[34px] sm:text-[48px] font-semibold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F]">
+              <h2 className="font-editorial text-[28px] @lg:text-[38px] @4xl:text-[48px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F]">
                 {blok.heading[locale]}
               </h2>
               <button
@@ -142,8 +142,8 @@ export function EditorialGrid({ blok, locale }: EditorialGridProps) {
         </ScrollReveal>
 
         <div
-          className={`grid grid-cols-1 gap-5 sm:gap-6 ${
-            blok.columns === "3" ? "md:grid-cols-3" : "md:grid-cols-2"
+          className={`grid grid-cols-1 gap-5 @lg:gap-6 ${
+            blok.columns === "3" ? "@3xl:grid-cols-3" : "@2xl:grid-cols-2"
           }`}
         >
           {visibleCards.map((card, index) => {

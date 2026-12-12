@@ -45,7 +45,7 @@ export function BlokRenderer({
   };
 
   return (
-    <div data-testid="dynamic-section-renderer">
+    <div data-testid="dynamic-section-renderer" className="@container w-full">
       {bloks
         .filter((b) => !b.hidden)
         .map((blok, idx) => {

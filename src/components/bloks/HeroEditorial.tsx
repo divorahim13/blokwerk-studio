@@ -31,7 +31,7 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
   return (
     <section
       id="overview"
-      className={`relative overflow-hidden pt-12 sm:pt-16 pb-10 sm:pb-16 px-5 sm:px-10 transition-colors ${
+      className={`relative overflow-hidden pt-8 @lg:pt-12 @4xl:pt-16 pb-8 @lg:pb-12 @4xl:pb-16 px-4 @lg:px-8 @4xl:px-10 transition-colors ${
         isObsidian ? "bg-[#000000] text-[#F5F5F7]" : "bg-[#F5F5F7] text-[#1D1D1F]"
       }`}
     >
@@ -47,9 +47,9 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
         />
       )}
 
-      <div className="max-w-[980px] mx-auto text-center space-y-3 sm:space-y-4 relative z-10">
+      <div className="max-w-[980px] mx-auto text-center space-y-2.5 @lg:space-y-4 relative z-10">
         <div
-          className={`text-[12px] font-semibold tracking-[0.08em] uppercase ${
+          className={`text-[11px] @lg:text-[12px] font-semibold tracking-[0.08em] uppercase ${
             isObsidian ? "text-[#F56300]" : "text-[#B64400]"
           }`}
         >
@@ -57,7 +57,7 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
         </div>
 
         <h1
-          className={`font-editorial text-[42px] sm:text-[66px] lg:text-[80px] font-semibold leading-[1.02] tracking-[-0.038em] ${
+          className={`font-editorial text-[34px] @lg:text-[48px] @4xl:text-[74px] font-semibold leading-[1.04] tracking-[-0.035em] ${
             isObsidian
               ? "bg-gradient-to-b from-white via-[#F5F5F7] to-[#98989D] bg-clip-text text-transparent"
               : "text-[#1D1D1F]"
@@ -67,18 +67,18 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
         </h1>
 
         <p
-          className={`max-w-2xl mx-auto text-[18px] sm:text-[22px] leading-[1.35] font-normal tracking-[-0.012em] ${
+          className={`max-w-2xl mx-auto text-[15px] @lg:text-[18px] @4xl:text-[22px] leading-[1.35] font-normal tracking-[-0.012em] ${
             isObsidian ? "text-[#A1A1A6]" : "text-[#424245]"
           }`}
         >
           {blok.subcopy[locale]}
         </p>
 
-        <div className="pt-3 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="pt-2.5 flex flex-wrap items-center justify-center gap-3">
           <a
             href={blok.ctaHref}
             onClick={(e) => scrollToTarget(e, blok.ctaHref)}
-            className="bw-btn inline-flex items-center justify-center rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white px-6 py-2.5 text-[15px] font-medium tracking-[-0.01em] shadow-[0_8px_24px_-8px_rgba(0,113,227,0.65)]"
+            className="bw-btn inline-flex items-center justify-center rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white px-5 @lg:px-6 py-2 @lg:py-2.5 text-[13.5px] @lg:text-[15px] font-medium tracking-[-0.01em] shadow-[0_8px_24px_-8px_rgba(0,113,227,0.65)]"
           >
             {blok.ctaLabel[locale]}
           </a>
@@ -86,7 +86,7 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
           <a
             href="#before-after"
             onClick={(e) => scrollToTarget(e, "#before-after")}
-            className={`bw-btn inline-flex items-center gap-1 rounded-full border px-5 py-2.5 text-[15px] font-medium tracking-[-0.01em] ${
+            className={`bw-btn inline-flex items-center gap-1 rounded-full border px-4 @lg:px-5 py-2 @lg:py-2.5 text-[13.5px] @lg:text-[15px] font-medium tracking-[-0.01em] ${
               isObsidian
                 ? "border-[#2997FF]/55 text-[#2997FF] hover:bg-[#2997FF]/12"
                 : "border-[#0071E3] text-[#0071E3] hover:bg-[#0071E3]/8"
@@ -98,11 +98,11 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
         </div>
 
         {/* Micro-Spec Engineering Ribbon */}
-        <div className="pt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           {KEYNOTE_CHIPS.map((chip) => (
             <span
               key={chip.en}
-              className={`font-mono-tech text-[10.5px] tracking-wide ${
+              className={`font-mono-tech text-[10px] @lg:text-[10.5px] tracking-wide ${
                 isObsidian ? "text-[#86868B]" : "text-[#6E6E73]"
               }`}
             >
@@ -113,7 +113,7 @@ export function HeroEditorial({ blok, locale }: HeroEditorialProps) {
       </div>
 
       {/* Seamless Floating Product Stage */}
-      <div className="max-w-[840px] mx-auto mt-7 sm:mt-10 relative group">
+      <div className="max-w-[840px] mx-auto mt-6 @lg:mt-9 relative group">
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute -inset-x-10 bottom-0 h-36 blur-3xl opacity-50 ${
